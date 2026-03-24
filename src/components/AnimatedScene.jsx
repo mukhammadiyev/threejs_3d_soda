@@ -1,7 +1,7 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import gsap from 'gsap'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Model from './Model'
 
 const positions = [
@@ -38,11 +38,38 @@ function RotatableModel({ page }) {
 	)
 }
 
-export default function AnimatedScene({ page }) {
+export default function AnimatedScene({ page, mobileInline = false }) {
 	const bottleRef = useRef()
+	const [isMobile, setIsMobile] = useState(false)
+
+	useEffect(() => {
+		const mediaQuery = window.matchMedia('(max-width: 768px)')
+		const updateMobileState = () => setIsMobile(mediaQuery.matches)
+
+		updateMobileState()
+		mediaQuery.addEventListener('change', updateMobileState)
+
+		return () => {
+			mediaQuery.removeEventListener('change', updateMobileState)
+		}
+	}, [])
 
 	useEffect(() => {
 		if (!bottleRef.current) return
+
+		if (mobileInline) return
+
+		if (isMobile) {
+			gsap.to(bottleRef.current, {
+				top: 'auto',
+				left: '50%',
+				bottom: '24px',
+				transform: 'translateX(-50%)',
+				duration: 0.6,
+				ease: 'power2.out',
+			})
+			return
+		}
 
 		const { top, left } = positions[page] || positions[0]
 
@@ -53,15 +80,40 @@ export default function AnimatedScene({ page }) {
 			duration: 1,
 			ease: 'power3.out',
 		})
-	}, [page])
+	}, [page, isMobile, mobileInline])
+
+	if (mobileInline) {
+		return (
+			<div className='relative w-[190px] h-[280px] bg-transparent mx-auto'>
+				<Canvas className='pointer-events-auto touch-none' camera={{ fov: 45, position: [-3, 0, 1] }}>
+					<ambientLight intensity={2} />
+					<directionalLight position={[2, 4, 2]} intensity={1} />
+					<RotatableModel page={0} />
+					<OrbitControls
+						enableZoom={false}
+						enablePan={false}
+						enableRotate={true}
+						rotateSpeed={0.9}
+						enableDamping={true}
+						dampingFactor={0.08}
+						target={[0, 0, 0]}
+					/>
+				</Canvas>
+			</div>
+		)
+	}
 
 	return (
 		<div
 			ref={bottleRef}
-			className='fixed w-[300px] h-[500px] top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 bg-transparent'
+			className={`fixed bg-transparent z-10 ${
+				isMobile
+					? 'w-[170px] h-[260px] left-1/2 bottom-6 -translate-x-1/2'
+					: 'w-[300px] h-[500px] top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2'
+			}`}
 		>
 			<Canvas
-				className='pointer-events-auto'
+				className={isMobile ? 'pointer-events-none' : 'pointer-events-auto'}
 				camera={{ fov: 45, position: [-3, 0, 1] }}
 			>
 				<ambientLight intensity={2} />

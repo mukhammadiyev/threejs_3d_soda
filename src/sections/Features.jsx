@@ -37,14 +37,14 @@ function Features() {
   return (
     <div
       id='features'
-      className='w-full h-screen relative flex items-center justify-end bg-transparent'
+      className='w-full min-h-[48vh] md:h-screen relative flex items-center justify-center md:justify-end bg-transparent px-1 sm:px-2 md:px-0'
     >
-      <div className='w-2/3 space-y-2'>
+      <div className='w-full md:w-2/3 space-y-2 md:space-y-3 text-center md:text-left rounded-2xl border border-white/10 bg-white/5 p-5 md:p-0 md:border-0 md:bg-transparent'>
         {features.map((text, i) => (
           <p
             key={i}
             ref={el => (featureRefs.current[i] = el)}
-            className='text-[80px] colaFont text-white opacity-0'
+            className='text-3xl sm:text-4xl md:text-6xl lg:text-[80px] colaFont text-white opacity-0 leading-tight'
           >
             {text}
           </p>

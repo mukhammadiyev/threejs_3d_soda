@@ -80,13 +80,6 @@ export default function Contact() {
     setLoading(true)
     setError(null)
 
-    const form = new FormData(e.currentTarget)
-    const payload = {
-      name: form.get('name'),
-      email: form.get('email'),
-      message: form.get('message'),
-    }
-
     try {
       // Example: send to your backend or 3rd party endpoint.
       // This is a placeholder that simulates a network request.
@@ -115,7 +108,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full h-screen relative flex items-center justify-center bg-[#030303] text-white overflow-hidden"
+      className="w-full min-h-[72vh] md:h-screen relative flex items-center justify-center bg-[#030303] text-white overflow-hidden py-6 md:py-0 rounded-2xl border border-white/10"
     >
       {/* background vignette / subtle fog */}
       <div
@@ -128,17 +121,17 @@ export default function Contact() {
         }}
       />
 
-      <div className="max-w-6xl w-full px-6 mx-auto relative z-50  ">
-        <div className="grid grid-cols-12 gap-6 items-center">
+      <div className="max-w-6xl w-full px-4 sm:px-6 mx-auto relative z-50">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           {/* LEFT: marketing text */}
-          <div className="col-span-4 w-max">
-            <div ref={leftRef} className="space-y-3 w-max">
+          <div className="md:col-span-4 w-full">
+            <div ref={leftRef} className="space-y-3 w-full">
               <h3 className="text-sm tracking-widest text-[#DCCA87]">CONTACT</h3>
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+              <h2 className="text-3xl md:text-5xl font-bold leading-tight">
                 Got something to ask? 
               </h2>
-							<h2 className='text-4xl md:text-5xl font-bold leading-tight' ><span className="text-[#E41A1A]">Let’s fizz it out!</span></h2>
-              <p className="text-gray-300 max-w-sm">
+							<h2 className='text-3xl md:text-5xl font-bold leading-tight'><span className="text-[#E41A1A]">Let&apos;s fizz it out!</span></h2>
+              <p className="text-gray-300 max-w-md">
                 Drop us a message and we’ll get back to you. Whether it’s a collaboration,
                 media request, or just to say hi — we love hearing from you.
               </p>
@@ -146,19 +139,19 @@ export default function Contact() {
           </div>
 
           {/* CENTER: invisible area for your fixed 3D can (AnimatedScene sits above page) */}
-          <div className="col-span-4 flex items-center justify-center pointer-events-none">
+          <div className="hidden md:flex md:col-span-4 items-center justify-center pointer-events-none">
             {/* empty placeholder so layout centers correctly. The 3D can is the fixed overlay */}
             <div className="w-72 h-72 rounded-lg bg-transparent" />
           </div>
 
           {/* RIGHT: form */}
-          <div className="col-span-4">
+          <div className="md:col-span-4">
             <div
               ref={formRef}
-              className="bg-white/5 backdrop-blur-md w-max rounded-xl p-6 md:p-8 shadow-lg border border-white/5"
+              className="bg-white/5 backdrop-blur-md w-full rounded-xl p-5 md:p-8 shadow-lg border border-white/5"
             >
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     name="name"
                     required
@@ -169,7 +162,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     required
-                    className="w-40 bg-transparent border border-white/10 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[#E41A1A] placeholder:text-gray-400"
+                    className="w-full sm:w-40 bg-transparent border border-white/10 rounded-md px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[#E41A1A] placeholder:text-gray-400"
                     placeholder="Email"
                   />
                 </div>
@@ -182,12 +175,12 @@ export default function Contact() {
                   placeholder="Write your message..."
                 />
 
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
                   <div className="text-sm text-gray-300">
                     {sent ? (
                       <span className="text-green-400">Message sent — thanks!</span>
                     ) : (
-                      <span>We’ll reply within 1–2 business days.</span>
+                      <span>We'll reply within 1-2 business days.</span>
                     )}
                     {error && <div className="text-xs text-rose-400 mt-1">{error}</div>}
                   </div>
